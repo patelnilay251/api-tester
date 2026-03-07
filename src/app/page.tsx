@@ -787,6 +787,8 @@ export default function Home() {
         {/* Hamburger Button */}
         <motion.button
           onClick={toggleMenu}
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          title={isMenuOpen ? "Close menu" : "Open menu"}
           className="flex items-center justify-center w-12 h-12 glass-themed rounded-2xl transition-all hover:bg-black/5 dark:hover:bg-white/5"
           style={{
             background: 'var(--node-bg)',
@@ -1112,6 +1114,8 @@ export default function Home() {
           </button>
           <button
             onClick={handleAddNewApiNode}
+            aria-label="Add API Node"
+            title="Add API Node"
             className="flex items-center gap-2 px-4 py-2 rounded-xl button-glass"
             style={{
               backgroundColor: 'var(--button-primary-bg)',
@@ -1123,6 +1127,8 @@ export default function Home() {
           </button>
           <button
             onClick={handleReset}
+            aria-label="Reset Flow"
+            title="Reset Flow"
             className="flex items-center gap-2 px-4 py-2 rounded-xl button-glass"
             style={{
               backgroundColor: 'var(--button-secondary-bg)',

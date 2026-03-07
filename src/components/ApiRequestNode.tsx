@@ -327,12 +327,16 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                     <button
                         onClick={handleFocus}
                         className="p-1.5 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-colors"
+                        title="Focus node"
+                        aria-label="Focus node"
                     >
                         <Maximize2 className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
                     </button>
                     <button
                         onClick={() => setIsExpanded(!isExpanded)}
                         className="p-1.5 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-colors"
+                        title={isExpanded ? "Collapse" : "Expand"}
+                        aria-label={isExpanded ? "Collapse" : "Expand"}
                     >
                         {isExpanded ?
                             <Minimize2 className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} /> :
@@ -342,6 +346,8 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                     <button
                         onClick={() => data.onDelete(id)}
                         className="p-1.5 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                        title="Delete node"
+                        aria-label="Delete node"
                     >
                         <X className="w-3 h-3 text-red-500" />
                     </button>
