@@ -67,6 +67,7 @@ const ResponseNode = memo(({ id, data, selected }: ResponseNodeProps) => {
     const [selectedPath, setSelectedPath] = useState<string>('');
     const [defaultCollapseLevel] = useState<number>(2);
     const [isExpandMenuOpen, setIsExpandMenuOpen] = useState(false);
+    const [copiedId, setCopiedId] = useState<string | null>(null);
     const expandMenuRef = useRef<HTMLDivElement | null>(null);
     const passFail = useMemo(() => {
         const arr = data.assertionResults || [];
@@ -77,10 +78,14 @@ const ResponseNode = memo(({ id, data, selected }: ResponseNodeProps) => {
 
     const handleCopy = async () => {
         await navigator.clipboard.writeText(JSON.stringify(response.data, null, 2));
+        setCopiedId('full-response');
+        setTimeout(() => setCopiedId(null), 2000);
     };
-    const copyText = useCallback(async (text: string) => {
+    const copyText = useCallback(async (text: string, id: string) => {
         try {
             await navigator.clipboard.writeText(text);
+            setCopiedId(id);
+            setTimeout(() => setCopiedId(null), 2000);
         } catch {}
     }, []);
 
@@ -454,6 +459,7 @@ const ResponseNode = memo(({ id, data, selected }: ResponseNodeProps) => {
                             onClick={() => togglePath(path)}
                             className="p-0.5 rounded hover:bg-black/5 dark:hover:bg-white/5"
                             title={collapsed ? 'Expand' : 'Collapse'}
+                            aria-label={collapsed ? 'Expand' : 'Collapse'}
                         >
                             {collapsed ? <ChevronRight className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} /> : <ChevronDown className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />}
                         </button>
@@ -485,11 +491,16 @@ const ResponseNode = memo(({ id, data, selected }: ResponseNodeProps) => {
 
                     {/* Copy value */}
                     <button
-                        onClick={() => copyText(typeof value === 'string' ? value : JSON.stringify(value, null, 2))}
+                        onClick={() => copyText(typeof value === 'string' ? value : JSON.stringify(value, null, 2), path)}
                         className="ml-auto px-1 rounded hover:bg-black/5 dark:hover:bg-white/5"
                         title="Copy value"
+                        aria-label="Copy value"
                     >
-                        <Copy className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
+                        {copiedId === path ? (
+                            <Check className="w-3 h-3 text-green-600" />
+                        ) : (
+                            <Copy className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
+                        )}
                     </button>
                 </div>
 
@@ -590,6 +601,8 @@ const ResponseNode = memo(({ id, data, selected }: ResponseNodeProps) => {
                         <button
                             onClick={() => setShowDetails(!showDetails)}
                             className="p-1.5 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-colors"
+                            aria-label={showDetails ? "Hide details" : "Show details"}
+                            title={showDetails ? "Hide details" : "Show details"}
                         >
                             {showDetails ?
                                 <EyeOff className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} /> :
@@ -599,8 +612,14 @@ const ResponseNode = memo(({ id, data, selected }: ResponseNodeProps) => {
                         <button
                             onClick={handleCopy}
                             className="p-1.5 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-colors"
+                            aria-label="Copy response body"
+                            title="Copy response body"
                         >
-                            <Copy className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
+                            {copiedId === 'full-response' ? (
+                                <Check className="w-3 h-3 text-green-600" />
+                            ) : (
+                                <Copy className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
+                            )}
                         </button>
                         {data.onDelete && (
                             <button
@@ -735,8 +754,13 @@ const ResponseNode = memo(({ id, data, selected }: ResponseNodeProps) => {
                                         </button>
                                     )}
                                     {/* Move Copy next to tabs for consistent spacing */}
-                                    <button onClick={() => copyText(bodyText)} className="px-2 py-1 text-xs rounded-lg hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-1" style={{ color: 'var(--node-text)' }} title="Copy body">
-                                        <Copy className="w-3 h-3" /> Copy
+                                    <button onClick={() => copyText(bodyText, 'tab-copy')} className="px-2 py-1 text-xs rounded-lg hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-1" style={{ color: 'var(--node-text)' }} title="Copy body" aria-label="Copy body">
+                                        {copiedId === 'tab-copy' ? (
+                                            <Check className="w-3 h-3 text-green-600" />
+                                        ) : (
+                                            <Copy className="w-3 h-3" />
+                                        )}
+                                        <span>Copy</span>
                                     </button>
                                 </div>
                                 <div className="flex items-center gap-2 ml-auto flex-wrap">
@@ -761,10 +785,10 @@ const ResponseNode = memo(({ id, data, selected }: ResponseNodeProps) => {
                                         <div className="flex items-center gap-1 text-[10px]" style={{ color: 'var(--node-text-muted)' }}>
                                             {matchesCount > 0 ? `${currentMatchIndex + 1}/${matchesCount}` : '0/0'}
                                         </div>
-                                        <button onClick={(e) => { e.stopPropagation(); prevMatch(); }} disabled={matchesCount === 0} className="px-1.5 py-1 text-xs rounded-lg disabled:opacity-50 hover:bg-black/5 dark:hover:bg-white/5">
+                                        <button onClick={(e) => { e.stopPropagation(); prevMatch(); }} disabled={matchesCount === 0} className="px-1.5 py-1 text-xs rounded-lg disabled:opacity-50 hover:bg-black/5 dark:hover:bg-white/5" aria-label="Previous match" title="Previous match">
                                             <ChevronLeft className="w-3 h-3" />
                                         </button>
-                                        <button onClick={(e) => { e.stopPropagation(); nextMatch(); }} disabled={matchesCount === 0} className="px-1.5 py-1 text-xs rounded-lg disabled:opacity-50 hover:bg-black/5 dark:hover:bg-white/5">
+                                        <button onClick={(e) => { e.stopPropagation(); nextMatch(); }} disabled={matchesCount === 0} className="px-1.5 py-1 text-xs rounded-lg disabled:opacity-50 hover:bg-black/5 dark:hover:bg-white/5" aria-label="Next match" title="Next match">
                                             <ChevronRight className="w-3 h-3" />
                                         </button>
                                     </div>

@@ -1,0 +1,3 @@
+## 2025-05-15 - [Icon-only Accessibility and Feedback]
+**Learning:** Icon-only buttons in highly interactive interfaces (like a node-based canvas) require both `aria-label` for screen readers and `title` for visual tooltips to ensure universal accessibility. Additionally, providing immediate visual feedback (e.g., changing a Copy icon to a Check icon) for discrete actions like "Copy" significantly improves the perceived responsiveness of the application.
+**Action:** Always include both `aria-label` and `title` on icon-only buttons. Implement granular state feedback (like `copiedId`) to ensure that interaction feedback is correctly scoped to the element the user interacted with.
