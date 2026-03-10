@@ -164,6 +164,7 @@ export default function ContextPanel() {
                       await navigator.clipboard.writeText(lastAssistantText || '');
                     } catch {}
                   }}
+                  aria-label="Copy last answer"
                   title="Copy last answer"
                 >
                   <Copy className="w-4 h-4" />
@@ -274,6 +275,7 @@ export default function ContextPanel() {
                   className="px-3 py-2 rounded-xl"
                   disabled={!contextMessage.trim() || isStreaming}
                   style={{ backgroundColor: contextMessage.trim() ? 'var(--button-primary-bg)' : 'var(--node-input-bg)', color: contextMessage.trim() ? 'var(--button-primary-text)' : 'var(--node-text-muted)', border: '1px solid var(--node-border)' }}
+                  aria-label="Send"
                   title="Send"
                 >
                   <Send className="w-4 h-4" />
