@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Theme Test</title>
+    <style>
+        :root {
+            --color-blue: #1F40ED;
+            --color-black: #141414;
+            --color-beige: #FFF;
+            --color-white: #FFFFFF;
+        }
+
+        /* Light theme */
+        :root, .light {
+            --background: var(--color-beige);
+            --foreground: var(--color-black);
+        }
+
+        /* Dark theme */
+        .dark {
+            --background: var(--color-black);
+            --foreground: var(--color-white);
+        }
+
+        /* Blue theme */
+        .blue {
+            --background: #f0f4ff;
+            --foreground: #1a1a1a;
+        }
+
+        /* Purple theme */
+        .purple {
+            --background: #f8f5ff;
+            --foreground: #1a1a1a;
+        }
+
+        /* Green theme */
+        .green {
+            --background: #f0fff5;
+            --foreground: #1a1a1a;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--foreground);
+            transition: all 0.3s ease;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .theme-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .test-box {
+            width: 200px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body class="light">
+    <h1>Theme Test</h1>
+    <div class="theme-buttons">
+        <button onclick="setTheme('light')">Light</button>
+        <button onclick="setTheme('dark')">Dark</button>
+        <button onclick="setTheme('blue')">Blue</button>
+        <button onclick="setTheme('purple')">Purple</button>
+        <button onclick="setTheme('green')">Green</button>
+    </div>
+    <div class="test-box"></div>
+    <p>Current theme: <span id="current-theme">light</span></p>
+
+    <script>
+        function setTheme(theme) {
+            document.body.className = theme;
+            document.getElementById('current-theme').textContent = theme;
+        }
+    </script>
+</body>
+</html>

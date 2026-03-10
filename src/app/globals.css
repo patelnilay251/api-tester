@@ -74,361 +74,86 @@
   --button-secondary-text: var(--color-white);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-serif: var(--font-playfair);
+/* Blue Theme */
+.blue {
+  /* Blue theme variables */
+  --background: #f0f4ff;
+  --foreground: #1a1a1a;
+  --glass: rgba(220, 230, 255, 0.85);
+  --glass-border: rgba(100, 150, 255, 0.3);
+  --accent: #e6f0ff;
+  --shadow: 0 8px 32px rgba(50, 80, 200, 0.12);
+  --shadow-lg: 0 20px 64px rgba(50, 80, 200, 0.2);
+
+  /* Canvas grid colors */
+  --grid-primary: rgba(100, 150, 255, 0.08);
+  --grid-secondary: rgba(100, 150, 255, 0.04);
+  --grid-accent: rgba(100, 150, 255, 0.12);
+
+  /* Node colors */
+  --node-bg: rgba(255, 255, 255, 0.95);
+  --node-border: rgba(150, 180, 255, 0.4);
+  --node-shadow: 0 8px 32px rgba(100, 150, 255, 0.15);
+  --node-header-bg: rgba(200, 220, 255, 0.2);
+  --node-input-bg: rgba(230, 240, 255, 0.6);
+  --node-text: #1a1a1a;
+  --node-text-muted: rgba(50, 80, 200, 0.75);
+
+  /* Button colors */
+  --button-primary-bg: #4a8cff;
+  --button-primary-text: white;
+  --button-secondary-bg: rgba(200, 220, 255, 0.7);
+  --button-secondary-text: #1a1a1a;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter);
-  font-weight: 400;
-  min-height: 100vh;
-  overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+/* Purple Theme */
+.purple {
+  /* Purple theme variables */
+  --background: #f8f5ff;
+  --foreground: #1a1a1a;
+  --glass: rgba(230, 220, 255, 0.85);
+  --glass-border: rgba(150, 100, 255, 0.3);
+  --accent: #f3f0ff;
+  --shadow: 0 8px 32px rgba(100, 50, 200, 0.12);
+  --shadow-lg: 0 20px 64px rgba(100, 50, 200, 0.2);
+
+  /* Canvas grid colors */
+  --grid-primary: rgba(150, 100, 255, 0.08);
+  --grid-secondary: rgba(150, 100, 255, 0.04);
+  --grid-accent: rgba(150, 100, 255, 0.12);
+
+  /* Node colors */
+  --node-bg: rgba(255, 255, 255, 0.95);
+  --node-border: rgba(180, 150, 255, 0.4);
+  --node-shadow: 0 8px 32px rgba(100, 50, 200, 0.15);
+  --node-header-bg: rgba(220, 200, 255, 0.2);
+  --node-input-bg: rgba(230, 220, 255, 0.6);
+  --node-text: #1a1a1a;
+  --node-text-muted: rgba(100, 50, 200, 0.75);
+
+  /* Button colors */
+  --button-primary-bg: #9c4aff;
+  --button-primary-text: white;
+  --button-secondary-bg: rgba(220, 200, 255, 0.7);
+  --button-secondary-text: #1a1a1a;
 }
 
-/* Frosted glass effect */
-.glass {
-  background: var(--glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow);
-}
+/* Green Theme */
+.green {
+  /* Green theme variables */
+  --background: #f0fff5;
+  --foreground: #1a1a1a;
+  --glass: rgba(220, 255, 230, 0.85);
+  --glass-border: rgba(50, 200, 150, 0.3);
+  --accent: #e6fff0;
+  --shadow: 0 8px 32px rgba(50, 200, 150, 0.12);
+  --shadow-lg: 0 20px 64px rgba(50, 200, 150, 0.2);
 
-.glass-strong {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: var(--shadow-lg);
-}
+  /* Canvas grid colors */
+  --grid-primary: rgba(50, 200, 150, 0.08);
+  --grid-secondary: rgba(50, 200, 150, 0.04);
+  --grid-accent: rgba(50, 200, 150, 0.12);
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.2);
-}
-
-/* Hardware acceleration and smooth transitions */
-* {
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  -webkit-perspective: 1000;
-  perspective: 1000;
-}
-
-/* Optimized transitions - only animate transform and opacity */
-.smooth-transition {
-  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.smooth-transition-fast {
-  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.1s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Remove default focus outline and add custom */
-:focus {
-  outline: none;
-}
-
-.focus-ring:focus {
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
-}
-
-/* Animation keyframes */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
-}
-
-.animate-fade-in-scale {
-  animation: fadeInScale 0.4s ease-out;
-}
-
-.animate-pulse-subtle {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Performance optimized glass effects */
-.glass-optimized {
-  background: var(--glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow);
-  will-change: transform, opacity;
-  transform: translateZ(0);
-}
-
-.glass-strong-optimized {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: var(--shadow-lg);
-  will-change: transform, opacity;
-  transform: translateZ(0);
-}
-
-/* Enhanced glass effects for new color palette */
-.glass-themed {
-  background: var(--node-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--node-border);
-  box-shadow: var(--node-shadow);
-  will-change: transform, opacity;
-  transform: translateZ(0);
-}
-
-.dark .glass-themed {
-  background: var(--node-bg);
-  border: 1px solid var(--node-border);
-  box-shadow: var(--node-shadow);
-}
-
-/* Button glass effects */
-.button-glass {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.button-glass:hover {
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  transform: translateY(-1px);
-}
-
-/* High performance hover states */
-.hover-scale {
-  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-
-.hover-scale:hover {
-  transform: scale(1.02) translateZ(0);
-}
-
-.hover-scale-small {
-  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-
-.hover-scale-small:hover {
-  transform: scale(1.01) translateZ(0);
-}
-
-/* Custom Canvas Background - Wireframe Sphere Inspired */
-.canvas-background {
-  position: relative;
-  background: var(--background);
-  overflow: hidden;
-}
-
-.canvas-background::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image:
-    /* Fine uniform grid pattern */
-    linear-gradient(var(--grid-primary) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-primary) 1px, transparent 1px);
-  background-size:
-    10px 10px,
-    10px 10px;
-  background-position:
-    0 0,
-    0 0;
-  opacity: 1;
-  pointer-events: none;
-  z-index: 0;
-}
-
-
-
-/* Node theme styles */
-.node-themed {
-  background: var(--node-bg);
-  border-color: var(--node-border);
-  box-shadow: var(--node-shadow);
-  color: var(--node-text);
-}
-
-.node-themed .node-header {
-  background: var(--node-header-bg);
-  border-color: var(--node-border);
-}
-
-.node-themed .node-input {
-  background: var(--node-input-bg);
-  border-color: var(--node-border);
-  color: var(--node-text);
-}
-
-.node-themed .node-input::placeholder {
-  color: var(--node-text-muted);
-}
-
-.node-themed .node-text-muted {
-  color: var(--node-text-muted);
-}
-
-/* React Flow edge theming */
-.react-flow__edge-path {
-  stroke: var(--node-text-muted) !important;
-  stroke-width: 2px !important;
-}
-
-.react-flow__edge.animated .react-flow__edge-path {
-  stroke-dasharray: 5;
-  animation: dashdraw 0.5s linear infinite;
-}
-
-.react-flow__edge.selected .react-flow__edge-path {
-  stroke: var(--node-text) !important;
-}
-
-@keyframes dashdraw {
-  to {
-    stroke-dashoffset: -10;
-  }
-}
-
-/* Prevent canvas reflow during chat transitions */
-.react-flow__viewport {
-  transition: none !important;
-}
-
-/* Ensure chat animations don't affect document flow */
-.chat-overlay {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-}
-
-/* Smooth chat transitions */
-.chat-bar {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
-/* Chat interaction fixes */
-.chat-overlay {
-  /* Prevent React Flow from capturing events */
-  touch-action: none;
-}
-
-.chat-bar * {
-  /* Ensure all interactive elements work properly */
-  pointer-events: auto;
-}
-
-.chat-bar button,
-.chat-bar select,
-.chat-bar input {
-  /* Proper cursor states */
-  cursor: pointer;
-}
-
-.chat-bar input {
-  cursor: text;
-}
-
-.chat-bar button:disabled {
-  cursor: not-allowed;
-}
-
-/* Prevent React Flow drag when interacting with chat */
-.chat-overlay:hover {
-  cursor: default;
-}
-
-/* Unified chat component styling */
-.chat-bar {
-  /* Seamless integration of all elements */
-  border: 1px solid var(--node-border);
-}
-
-.chat-bar select,
-.chat-bar input,
-.chat-bar button {
-  /* Consistent styling across all interactive elements */
-  transition: all 0.2s ease;
-  font-size: 0.875rem;
-}
-
-.chat-bar select:focus,
-.chat-bar input:focus {
-  /* Subtle focus states */
-  outline: none;
-  border-color: var(--button-primary-bg);
-  box-shadow: 0 0 0 2px rgba(31, 64, 237, 0.1);
-}
-
-.chat-bar button:hover {
-  /* Unified hover effects */
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
+  /* Node colors */
+  --node-bg: rgba(255, 255, 255, 0.95);
+  --

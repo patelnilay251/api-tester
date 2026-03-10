@@ -2,11 +2,12 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'light' | 'dark';
+type Theme = 'light' | 'dark' | 'blue' | 'purple' | 'green';
 
 interface ThemeContextType {
     theme: Theme;
     toggleTheme: () => void;
+    setTheme: (theme: Theme) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -26,17 +27,30 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         // Apply theme to document
-        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.remove('light', 'dark', 'blue', 'purple', 'green');
         document.documentElement.classList.add(theme);
         localStorage.setItem('theme', theme);
     }, [theme]);
 
     const toggleTheme = () => {
-        setTheme(prev => prev === 'light' ? 'dark' : 'light');
+        setTheme(prev => {
+            switch (prev) {
+                case 'light': return 'dark';
+                case 'dark': return 'blue';
+                case 'blue': return 'purple';
+                case 'purple': return 'green';
+                case 'green': return 'light';
+                default: return 'light';
+            }
+        });
+    };
+
+    const setThemeDirect = (newTheme: Theme) => {
+        setTheme(newTheme);
     };
 
     return (
-        <ThemeContext.Provider value={{ theme, toggleTheme }}>
+        <ThemeContext.Provider value={{ theme, toggleTheme, setTheme: setThemeDirect }}>
             {children}
         </ThemeContext.Provider>
     );
