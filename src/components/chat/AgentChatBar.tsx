@@ -155,6 +155,7 @@ export default function AgentChatBar() {
             style={{ backgroundColor: 'var(--node-input-bg)', color: 'var(--node-text)', cursor: 'pointer', border: '1px solid var(--node-border)' }}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
+            aria-label="Select AI model"
           >
             <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
             <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
@@ -227,6 +228,7 @@ export default function AgentChatBar() {
             className="px-3 py-2.5 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ backgroundColor: chatMessage.trim() ? 'var(--button-primary-bg)' : 'var(--node-input-bg)', color: chatMessage.trim() ? 'var(--button-primary-text)' : 'var(--node-text-muted)', cursor: chatMessage.trim() ? 'pointer' : 'not-allowed', border: '1px solid var(--node-border)' }}
             title="Send Message"
+            aria-label="Send Message"
           >
             <Send className="w-4 h-4" />
           </button>
@@ -237,6 +239,7 @@ export default function AgentChatBar() {
             className="px-3 py-2.5 rounded-xl transition-colors hover:bg-black/5 dark:hover:bg-white/5"
             style={{ backgroundColor: 'var(--node-input-bg)', color: 'var(--node-text-muted)', cursor: 'pointer', border: '1px solid var(--node-border)' }}
             title="Close Chat"
+            aria-label="Close Chat"
           >
             <X className="w-4 h-4" />
           </button>

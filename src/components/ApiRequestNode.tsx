@@ -299,6 +299,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                 onClick={handleNameSave}
                                 className="p-1 hover:bg-green-50 rounded transition-colors"
                                 title="Save name"
+                                aria-label="Save name"
                             >
                                 <Check className="w-3 h-3 text-green-600" />
                             </button>
@@ -316,6 +317,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                 onClick={handleNameEdit}
                                 className="p-1 rounded transition-colors opacity-0 group-hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/5"
                                 title="Edit name"
+                                aria-label="Edit name"
                             >
                                 <Edit3 className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
                             </button>
@@ -327,12 +329,16 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                     <button
                         onClick={handleFocus}
                         className="p-1.5 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-colors"
+                        title="Focus node"
+                        aria-label="Focus node"
                     >
                         <Maximize2 className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
                     </button>
                     <button
                         onClick={() => setIsExpanded(!isExpanded)}
                         className="p-1.5 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-colors"
+                        title={isExpanded ? "Collapse node" : "Expand node"}
+                        aria-label={isExpanded ? "Collapse node" : "Expand node"}
                     >
                         {isExpanded ?
                             <Minimize2 className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} /> :
@@ -342,6 +348,8 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                     <button
                         onClick={() => data.onDelete(id)}
                         className="p-1.5 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                        title="Delete node"
+                        aria-label="Delete node"
                     >
                         <X className="w-3 h-3 text-red-500" />
                     </button>
@@ -447,7 +455,8 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                                         setRequest({ ...request, queryParams: arr });
                                                     }}
                                                     className="px-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
-                                                    title="Remove"
+                                                    title="Remove parameter"
+                                                    aria-label="Remove parameter"
                                                 >
                                                     <X className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
                                                 </button>
@@ -628,7 +637,8 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                                         setRequest({ ...request, assertions: arr });
                                                     }}
                                                     className="px-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
-                                                    title="Remove"
+                                                    title="Remove assertion"
+                                                    aria-label="Remove assertion"
                                                 >
                                                     <X className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
                                                 </button>
