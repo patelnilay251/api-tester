@@ -226,7 +226,8 @@ export default function AgentChatBar() {
             disabled={!chatMessage.trim() || isAssistantStreaming}
             className="px-3 py-2.5 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ backgroundColor: chatMessage.trim() ? 'var(--button-primary-bg)' : 'var(--node-input-bg)', color: chatMessage.trim() ? 'var(--button-primary-text)' : 'var(--node-text-muted)', cursor: chatMessage.trim() ? 'pointer' : 'not-allowed', border: '1px solid var(--node-border)' }}
-            title="Send Message"
+            title="Send message"
+            aria-label="Send message"
           >
             <Send className="w-4 h-4" />
           </button>
@@ -236,7 +237,8 @@ export default function AgentChatBar() {
             onMouseDown={(e) => e.stopPropagation()}
             className="px-3 py-2.5 rounded-xl transition-colors hover:bg-black/5 dark:hover:bg-white/5"
             style={{ backgroundColor: 'var(--node-input-bg)', color: 'var(--node-text-muted)', cursor: 'pointer', border: '1px solid var(--node-border)' }}
-            title="Close Chat"
+            title="Close chat"
+            aria-label="Close chat"
           >
             <X className="w-4 h-4" />
           </button>

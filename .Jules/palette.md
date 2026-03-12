@@ -1,0 +1,3 @@
+## 2025-05-14 - Standardizing Icon-only Button Accessibility
+**Learning:** Icon-only buttons in this application often lacked both 'aria-label' and 'title' attributes, which is a common accessibility gap. Adding both ensures that screen readers can identify the button's function and mouse users get helpful tooltips. Including keyboard shortcut hints in these tooltips (e.g., "Open chat (⌘+I)") provides a micro-UX "delight" that aids discoverability.
+**Action:** When creating or modifying icon-only buttons, always include both 'aria-label' and 'title'. If a keyboard shortcut exists for the action, include it in the 'title' and 'aria-label' for better user education.
