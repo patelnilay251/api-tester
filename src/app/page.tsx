@@ -796,6 +796,8 @@ export default function Home() {
           }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
+          title={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
         >
           <motion.div
             animate={isMenuOpen ? { rotate: 180 } : { rotate: 0 }}
@@ -940,7 +942,12 @@ export default function Home() {
                             className="flex-1 px-2 py-1.5 text-xs rounded-lg border-0 focus:ring-1 node-input"
                             style={{ backgroundColor: 'var(--node-input-bg)', color: 'var(--node-text)', borderColor: 'var(--node-border)' }}
                           />
-                          <button onClick={() => env.removeVar(k)} className="px-2 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5" title="Remove">
+                          <button
+                            onClick={() => env.removeVar(k)}
+                            className="px-2 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
+                            title="Remove variable"
+                            aria-label="Remove variable"
+                          >
                             <X className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
                           </button>
                         </div>
@@ -1037,7 +1044,8 @@ export default function Home() {
           }}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-
+          title="Open chat (⌘+I)"
+          aria-label="Open chat (⌘+I)"
         >
           <kbd className="px-2 py-1 rounded text-xs" style={{
             backgroundColor: 'var(--node-input-bg)',
@@ -1064,7 +1072,8 @@ export default function Home() {
           }}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-
+          title="Open context panel (⌘+K)"
+          aria-label="Open context panel (⌘+K)"
         >
           <kbd className="px-2 py-1 rounded text-xs" style={{
             backgroundColor: 'var(--node-input-bg)',
@@ -1094,6 +1103,7 @@ export default function Home() {
             className="flex items-center justify-center w-9 h-9 rounded-xl transition-all hover:bg-black/5 dark:hover:bg-white/5"
             style={{ color: 'var(--node-text)' }}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {theme === 'dark' ? (
               <Sun className="w-4 h-4" />
