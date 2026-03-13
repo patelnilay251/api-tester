@@ -298,6 +298,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                             <button
                                 onClick={handleNameSave}
                                 className="p-1 hover:bg-green-50 rounded transition-colors"
+                                aria-label="Save name"
                                 title="Save name"
                             >
                                 <Check className="w-3 h-3 text-green-600" />
@@ -315,6 +316,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                             <button
                                 onClick={handleNameEdit}
                                 className="p-1 rounded transition-colors opacity-0 group-hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/5"
+                                aria-label="Edit name"
                                 title="Edit name"
                             >
                                 <Edit3 className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
@@ -327,12 +329,16 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                     <button
                         onClick={handleFocus}
                         className="p-1.5 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-colors"
+                        aria-label="Focus node"
+                        title="Focus node"
                     >
                         <Maximize2 className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
                     </button>
                     <button
                         onClick={() => setIsExpanded(!isExpanded)}
                         className="p-1.5 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-colors"
+                        aria-label={isExpanded ? "Collapse node" : "Expand node"}
+                        title={isExpanded ? "Collapse node" : "Expand node"}
                     >
                         {isExpanded ?
                             <Minimize2 className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} /> :
@@ -342,6 +348,8 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                     <button
                         onClick={() => data.onDelete(id)}
                         className="p-1.5 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                        aria-label="Delete node"
+                        title="Delete node"
                     >
                         <X className="w-3 h-3 text-red-500" />
                     </button>
@@ -354,6 +362,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                     {/* URL and Method */}
                     <div className="flex gap-2">
                         <select
+                            id={"method-" + id}
                             value={request.method}
                             onChange={(e) => setRequest({ ...request, method: e.target.value })}
                             className="px-2 py-1.5 text-xs font-mono rounded-lg border-0 focus:ring-1 node-input"
@@ -362,6 +371,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                 color: 'var(--node-text)',
                                 borderColor: 'var(--node-border)'
                             }}
+                            aria-label="HTTP Method"
                         >
                             <option value="GET">GET</option>
                             <option value="POST">POST</option>
@@ -371,6 +381,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                         </select>
 
                         <input
+                            id={"url-" + id}
                             type="url"
                             placeholder="https://api.example.com/endpoint"
                             value={request.url}
@@ -382,6 +393,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                 borderColor: 'var(--node-border)'
                             }}
                             required
+                            aria-label="API URL"
                         />
                     </div>
 
@@ -447,6 +459,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                                         setRequest({ ...request, queryParams: arr });
                                                     }}
                                                     className="px-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
+                                                    aria-label="Remove query parameter"
                                                     title="Remove"
                                                 >
                                                     <X className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />
@@ -467,12 +480,14 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                 {/* Headers */}
                                 <div>
                                     <label
+                                        htmlFor={"headers-" + id}
                                         className="block text-xs font-medium mb-1"
                                         style={{ color: 'var(--node-text-muted)' }}
                                     >
                                         Headers
                                     </label>
                                     <textarea
+                                        id={"headers-" + id}
                                         placeholder='{"Authorization": "Bearer token"}'
                                         value={request.headers}
                                         onChange={(e) => setRequest({ ...request, headers: e.target.value })}
@@ -488,8 +503,13 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
 
                                 {/* Bearer Token */}
                                 <div className="flex items-center gap-2">
-                                    <label className="flex items-center gap-2 text-xs" style={{ color: 'var(--node-text-muted)' }}>
+                                    <label
+                                        htmlFor={"bearer-use-" + id}
+                                        className="flex items-center gap-2 text-xs"
+                                        style={{ color: 'var(--node-text-muted)' }}
+                                    >
                                         <input
+                                            id={"bearer-use-" + id}
                                             type="checkbox"
                                             checked={!!request.useBearer}
                                             onChange={(e) => setRequest({ ...request, useBearer: e.target.checked })}
@@ -497,12 +517,14 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                         Use Bearer Token
                                     </label>
                                     <input
+                                        id={"bearer-token-" + id}
                                         type="text"
                                         placeholder={envToken ? 'Using {{token}}' : 'Enter token or use {{token}}'}
                                         value={request.bearerToken ?? ''}
                                         onChange={(e) => setRequest({ ...request, bearerToken: e.target.value })}
                                         className="flex-1 px-2 py-1.5 text-xs rounded-lg border-0 focus:ring-1 node-input"
                                         style={{ backgroundColor: 'var(--node-input-bg)', color: 'var(--node-text)', borderColor: 'var(--node-border)' }}
+                                        aria-label="Bearer Token"
                                     />
                                 </div>
 
@@ -510,12 +532,14 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                 {['POST', 'PUT', 'PATCH'].includes(request.method) && (
                                     <div>
                                         <label
+                                            htmlFor={"body-" + id}
                                             className="block text-xs font-medium mb-1"
                                             style={{ color: 'var(--node-text-muted)' }}
                                         >
                                             Request Body
                                         </label>
                                         <textarea
+                                            id={"body-" + id}
                                             placeholder='{"key": "value"}'
                                             value={request.data}
                                             onChange={(e) => setRequest({ ...request, data: e.target.value })}
@@ -628,6 +652,7 @@ const ApiRequestNode = memo(({ id, data, selected }: ApiRequestNodeProps) => {
                                                         setRequest({ ...request, assertions: arr });
                                                     }}
                                                     className="px-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
+                                                    aria-label="Remove assertion"
                                                     title="Remove"
                                                 >
                                                     <X className="w-3 h-3" style={{ color: 'var(--node-text-muted)' }} />

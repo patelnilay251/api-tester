@@ -787,6 +787,8 @@ export default function Home() {
         {/* Hamburger Button */}
         <motion.button
           onClick={toggleMenu}
+          aria-label="Toggle menu"
+          title="Toggle menu"
           className="flex items-center justify-center w-12 h-12 glass-themed rounded-2xl transition-all hover:bg-black/5 dark:hover:bg-white/5"
           style={{
             background: 'var(--node-bg)',
@@ -1028,6 +1030,8 @@ export default function Home() {
       >
         <motion.button
           onClick={openChat}
+          aria-label="Open chat (⌘+I)"
+          title="Open chat (⌘+I)"
           className="flex items-center gap-2 px-4 py-3 glass-themed rounded-2xl transition-all hover:bg-black/5 dark:hover:bg-white/5"
           style={{
             background: 'var(--node-bg)',
@@ -1055,6 +1059,8 @@ export default function Home() {
       >
         <motion.button
           onClick={openContext}
+          aria-label="Open context (⌘+K)"
+          title="Open context (⌘+K)"
           className="flex items-center gap-2 px-4 py-3 glass-themed rounded-2xl transition-all hover:bg-black/5 dark:hover:bg-white/5"
           style={{
             background: 'var(--node-bg)',
@@ -1093,6 +1099,7 @@ export default function Home() {
             onClick={toggleTheme}
             className="flex items-center justify-center w-9 h-9 rounded-xl transition-all hover:bg-black/5 dark:hover:bg-white/5"
             style={{ color: 'var(--node-text)' }}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {theme === 'dark' ? (
